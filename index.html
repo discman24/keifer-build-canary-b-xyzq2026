@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keifer Canary B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2f3349;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .button {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #1e293b;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button:focus {
+            outline: 2px solid #fbbf24;
+            outline-offset: 2px;
+        }
+
+        .output {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: #0f172a;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hello-text {
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .time-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #94a3b8;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .button {
+                width: 100%;
+                padding: 14px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Keifer Canary B</h1>
+            <div class="subtitle">
+                <span class="status-indicator" aria-label="Active status"></span>
+                Phase A Pipeline Test
+            </div>
+        </div>
+
+        <button class="button" onclick="showHelloTime()" aria-describedby="output">
+            Run Canary Test
+        </button>
+
+        <div class="output" id="output" role="region" aria-live="polite" aria-label="Test output">
+            <div style="color: #64748b; font-style: italic;">Click the button to run the canary test</div>
+        </div>
+
+        <div class="footer">
+            Pipeline Health Check • v1.0.0
+        </div>
+    </div>
+
+    <script>
+        function showHelloTime() {
+            const output = document.getElementById('output');
+            const now = new Date();
+            const utcTime = now.toISOString().replace('T', ' ').slice(0, -5) + ' UTC';
+            
+            // Clear previous content
+            output.innerHTML = '';
+            
+            // Create hello text
+            const helloDiv = document.createElement('div');
+            helloDiv.className = 'hello-text';
+            helloDiv.textContent = 'Hello from Keifer Canary B!';
+            
+            // Create time text
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'time-text';
+            timeDiv.textContent = utcTime;
+            
+            // Add to output
+            output.appendChild(helloDiv);
+            output.appendChild(timeDiv);
+            
+            // Announce to screen readers
+            output.setAttribute('aria-label', `Test completed. Hello message displayed with UTC time: ${utcTime}`);
+        }
+
+        // Add keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const button = document.querySelector('.button');
+                if (document.activeElement === button) {
+                    e.preventDefault();
+                    showHelloTime();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
